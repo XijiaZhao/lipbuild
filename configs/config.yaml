@@ -1,0 +1,75 @@
+name: lip_learning_v1
+seed: 42
+
+paths:
+  root: .
+  outputs: outputs
+  checkpoints: checkpoints
+  assets: assets
+
+simulator:
+  image_size: 64
+  channels: 1               # grayscale
+  dof: 10
+  command_min: 0.0
+  command_max: 1.0
+  bg: 200                   # background gray
+  fg: 30                    # mouth-line gray
+
+faceset_b_size: 500
+faceset_c_size: 1000
+
+babble:
+  n_samples: 500
+  noise_around_neutral: 0.20
+  safety:
+    max_lip_compression: 0.85
+    max_corner_retraction: 0.95
+
+synth:
+  n_clips: 6
+  duration_sec: 1.5
+  fps: 30
+  sample_rate: 16000
+  n_mels: 32
+  hop_ms: 33
+
+vae:
+  latent_dim: 16
+  base_ch: 32
+  # Single-identity Wav2Lip data has very low between-frame variation,
+  # so even a small KL pressure collapses the latent space to a point.
+  # Drop to 1e-4 — reconstruction-dominated.
+  beta_kl: 0.0001
+  lr: 0.001
+  batch_size: 64
+  epochs_real: 80
+  epochs_hybrid: 50
+  hybrid_distance_weight: 0.2
+
+matching:
+  n_iterations: 4
+  noise_std: 0.04
+  n_extra_per_iter: 80          # add this many speech-like babbles each round
+
+fat:
+  d_model: 64
+  nhead: 4
+  num_enc_layers: 2
+  num_dec_layers: 2
+  dim_feedforward: 128
+  dropout: 0.1
+  batch_size: 32
+  lr: 0.0005
+  epochs: 80
+  closure_weight: 1.5
+  closure_actuators: [0, 1, 4]   # upper_lip_down, lower_lip_up, jaw_close
+  context_past: 2
+  context_future: 2
+
+showcase:
+  test_phrases:
+    - "hello world"
+    - "my name is robot"
+    - "a quick brown fox"
+  fps: 30

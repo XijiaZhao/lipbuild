@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Generated pipeline artifacts (reproduced by run_all.sh)
+outputs/
+checkpoints/
+
+# Cloned third-party repos (re-fetched on first run; not part of this codebase)
+third_party/
+
+# Model / data binaries (ignored anywhere in the tree)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.mov
+
+# NOTE: assets/ images are intentionally tracked.
+# The pipeline depends on the reference photo (`assets/531.jpg`)
+# and any future PNG/JPG references should also be committed.
+!assets/
+!assets/*.jpg
+!assets/*.png
+!assets/*.jpeg
+!assets/*.gif
+
+# Logs
+*.log
+logs/
+wandb/
+runs/
+tb_logs/
+lightning_logs/
